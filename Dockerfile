@@ -15,6 +15,9 @@ RUN npm run build
 # ─── Stage 2: Serve ───────────────────────────────────────────────────────────
 FROM nginx:1.30-alpine AS runner
 
+# Pick up Alpine security fixes released after the base image was built
+RUN apk upgrade --no-cache
+
 COPY --from=builder /app/build /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY security-headers.conf /etc/nginx/snippets/security-headers.conf
